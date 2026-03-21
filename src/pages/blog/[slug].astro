@@ -1,0 +1,919 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const allPosts = await getCollection('blog');
+const relatedPosts = allPosts
+  .filter(p => p.slug !== post.slug && p.data.category === post.data.category)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  currentPath={`/blog/${post.slug}`}
+>
+  <!-- Article Hero -->
+  <section class="post-hero">
+    <div class="post-hero__overlay" aria-hidden="true"></div>
+    <div class="post-hero__container">
+      <nav class="post-hero__breadcrumb" aria-label="Breadcrumb">
+        <ol class="post-hero__breadcrumb-list">
+          <li><a href="/" class="post-hero__breadcrumb-link">Home</a></li>
+          <li aria-hidden="true" class="post-hero__breadcrumb-sep">/</li>
+          <li><a href="/blog" class="post-hero__breadcrumb-link">Blog</a></li>
+          <li aria-hidden="true" class="post-hero__breadcrumb-sep">/</li>
+          <li class="post-hero__breadcrumb-current" aria-current="page">{post.data.title}</li>
+        </ol>
+      </nav>
+      <div class="post-hero__meta">
+        <span class="post-hero__category">{post.data.category}</span>
+        <time class="post-hero__date" datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        {post.data.readingTime && (
+          <span class="post-hero__read-time">{post.data.readingTime} min read</span>
+        )}
+      </div>
+      <h1 class="post-hero__title">{post.data.title}</h1>
+      <p class="post-hero__description">{post.data.description}</p>
+      <div class="post-hero__tags">
+        {post.data.tags.map(tag => (
+          <span class="post-hero__tag">{tag}</span>
+        ))}
+      </div>
+      <div class="post-hero__author">
+        <div class="post-hero__author-avatar" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="post-hero__author-name">{post.data.author}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Body -->
+  <div class="post-layout">
+    <div class="post-layout__container">
+      <!-- Main Content -->
+      <article class="post-body" aria-label="Article content">
+        <div class="post-content prose">
+          <Content />
+        </div>
+
+        <!-- Share -->
+        <div class="post-share">
+          <span class="post-share__label">Share this article</span>
+          <div class="post-share__actions">
+            <a
+              href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(Astro.url.href)}&title=${encodeURIComponent(post.data.title)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="post-share__btn"
+              aria-label="Share on LinkedIn"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(Astro.url.href)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="post-share__btn"
+              aria-label="Share on X (Twitter)"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.73-8.835L1.254 2.25H8.08l4.213 5.567 5.95-5.567zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              X
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="post-sidebar" aria-label="Article sidebar">
+        <!-- Author Card -->
+        <div class="sidebar-card sidebar-card--author">
+          <div class="sidebar-card__author-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <p class="sidebar-card__author-label">Written by</p>
+            <p class="sidebar-card__author-name">{post.data.author}</p>
+            <p class="sidebar-card__author-bio">Property tax consultants specializing in capital-intensive assets across Texas and the United States.</p>
+          </div>
+        </div>
+
+        <!-- Article Info -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-card__title">Article Details</h3>
+          <ul class="sidebar-card__info">
+            <li class="sidebar-card__info-item">
+              <span class="sidebar-card__info-label">Published</span>
+              <time class="sidebar-card__info-value" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+            </li>
+            <li class="sidebar-card__info-item">
+              <span class="sidebar-card__info-label">Category</span>
+              <span class="sidebar-card__info-value">{post.data.category}</span>
+            </li>
+            {post.data.readingTime && (
+              <li class="sidebar-card__info-item">
+                <span class="sidebar-card__info-label">Reading time</span>
+                <span class="sidebar-card__info-value">{post.data.readingTime} minutes</span>
+              </li>
+            )}
+          </ul>
+          <div class="sidebar-card__tags">
+            {post.data.tags.map(tag => (
+              <span class="sidebar-card__tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="sidebar-card sidebar-card--cta">
+          <h3 class="sidebar-card__cta-title">Need expert guidance?</h3>
+          <p class="sidebar-card__cta-text">Our consultants work on a contingency basis — you pay nothing unless we deliver a reduction.</p>
+          <a href="/contact" class="sidebar-card__cta-btn">Get Free Consultation</a>
+          <a href="/services" class="sidebar-card__services-link">View Our Services &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Related Posts -->
+  {relatedPosts.length > 0 && (
+    <section class="related-posts">
+      <div class="related-posts__container">
+        <h2 class="related-posts__heading">Related Articles</h2>
+        <div class="related-posts__grid">
+          {relatedPosts.map(related => (
+            <article class="related-card">
+              <div class="related-card__meta">
+                <span class="related-card__category">{related.data.category}</span>
+                {related.data.readingTime && (
+                  <span class="related-card__read-time">{related.data.readingTime} min read</span>
+                )}
+              </div>
+              <h3 class="related-card__title">
+                <a href={`/blog/${related.slug}`} class="related-card__link">
+                  {related.data.title}
+                </a>
+              </h3>
+              <p class="related-card__description">{related.data.description}</p>
+              <div class="related-card__footer">
+                <time class="related-card__date" datetime={related.data.pubDate.toISOString()}>
+                  {formatDate(related.data.pubDate)}
+                </time>
+                <a href={`/blog/${related.slug}`} class="related-card__cta" aria-label={`Read ${related.data.title}`}>
+                  Read more
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Back to Blog -->
+  <div class="post-nav">
+    <div class="post-nav__container">
+      <a href="/blog" class="post-nav__back">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to all articles
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../../styles/abstracts' as *;
+
+  // ---- Post Hero ----
+  .post-hero {
+    position: relative;
+    background-color: $color-primary-dark;
+    background-image: linear-gradient(135deg, rgba($color-primary-dark, 0.97) 0%, rgba($color-primary, 0.85) 100%);
+    padding-top: 160px;
+    padding-bottom: $spacing-20;
+    overflow: hidden;
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 80%, rgba($color-accent, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    &__container {
+      @include container;
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+    }
+
+    &__breadcrumb {
+      margin-bottom: $spacing-6;
+    }
+
+    &__breadcrumb-list {
+      display: flex;
+      align-items: center;
+      gap: $spacing-2;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    &__breadcrumb-link {
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__breadcrumb-sep {
+      font-size: $font-size-sm;
+      color: $color-gray-600;
+    }
+
+    &__breadcrumb-current {
+      font-size: $font-size-sm;
+      color: $color-gray-300;
+      @include line-clamp(1);
+      max-width: 300px;
+    }
+
+    &__meta {
+      display: flex;
+      align-items: center;
+      gap: $spacing-4;
+      margin-bottom: $spacing-5;
+      flex-wrap: wrap;
+    }
+
+    &__category {
+      display: inline-block;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      background-color: $color-accent;
+      padding: $spacing-1 $spacing-3;
+      border-radius: $radius-full;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    &__date,
+    &__read-time {
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+    }
+
+    &__title {
+      font-family: $font-family-heading;
+      font-size: $font-size-3xl;
+      font-weight: $font-weight-bold;
+      color: $color-white;
+      line-height: 1.15;
+      margin-bottom: $spacing-5;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+
+      @include respond-to('lg') {
+        font-size: $font-size-5xl;
+      }
+    }
+
+    &__description {
+      font-size: $font-size-lg;
+      color: $color-gray-300;
+      line-height: $line-height-relaxed;
+      margin-bottom: $spacing-6;
+
+      @include respond-to('md') {
+        font-size: $font-size-xl;
+      }
+    }
+
+    &__tags {
+      display: flex;
+      gap: $spacing-2;
+      flex-wrap: wrap;
+      margin-bottom: $spacing-6;
+    }
+
+    &__tag {
+      font-size: $font-size-xs;
+      color: $color-gray-400;
+      background-color: rgba($color-white, 0.1);
+      padding: $spacing-1 $spacing-3;
+      border-radius: $radius-full;
+    }
+
+    &__author {
+      display: flex;
+      align-items: center;
+      gap: $spacing-3;
+    }
+
+    &__author-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: $radius-full;
+      background-color: rgba($color-white, 0.1);
+      @include flex-center;
+      color: $color-gray-300;
+      flex-shrink: 0;
+    }
+
+    &__author-name {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-gray-300;
+    }
+  }
+
+  // ---- Post Layout ----
+  .post-layout {
+    background-color: $color-off-white;
+    padding: $spacing-16 0;
+
+    @include respond-to('lg') {
+      padding: $spacing-20 0;
+    }
+
+    &__container {
+      @include container;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-10;
+      align-items: start;
+
+      @include respond-to('lg') {
+        grid-template-columns: 1fr 340px;
+        gap: $spacing-12;
+      }
+    }
+  }
+
+  // ---- Post Body ----
+  .post-body {
+    background-color: $color-white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-sm;
+    padding: $spacing-8;
+
+    @include respond-to('md') {
+      padding: $spacing-12;
+    }
+  }
+
+  // ---- Prose (Markdown) ----
+  .prose {
+    @include body-text;
+    max-width: 100%;
+
+    h2 {
+      @include heading-style;
+      font-size: $font-size-2xl;
+      margin-top: $spacing-10;
+      margin-bottom: $spacing-4;
+      padding-bottom: $spacing-3;
+      border-bottom: 2px solid $color-gray-200;
+
+      @include respond-to('md') {
+        font-size: $font-size-3xl;
+      }
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    h3 {
+      @include heading-style;
+      font-size: $font-size-xl;
+      margin-top: $spacing-8;
+      margin-bottom: $spacing-3;
+
+      @include respond-to('md') {
+        font-size: $font-size-2xl;
+      }
+    }
+
+    h4 {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+      margin-top: $spacing-6;
+      margin-bottom: $spacing-2;
+    }
+
+    p {
+      margin-bottom: $spacing-5;
+      line-height: $line-height-relaxed;
+      color: $color-gray-700;
+      font-size: $font-size-base;
+
+      @include respond-to('md') {
+        font-size: $font-size-lg;
+      }
+    }
+
+    ul, ol {
+      margin-bottom: $spacing-5;
+      padding-left: $spacing-6;
+    }
+
+    li {
+      margin-bottom: $spacing-2;
+      line-height: $line-height-relaxed;
+      color: $color-gray-700;
+
+      @include respond-to('md') {
+        font-size: $font-size-lg;
+      }
+    }
+
+    strong {
+      font-weight: $font-weight-semibold;
+      color: $color-gray-800;
+    }
+
+    em {
+      font-style: italic;
+      color: $color-gray-600;
+    }
+
+    a {
+      color: $color-primary;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    blockquote {
+      border-left: 4px solid $color-accent;
+      background-color: $color-off-white;
+      padding: $spacing-4 $spacing-6;
+      border-radius: 0 $radius-md $radius-md 0;
+      margin: $spacing-6 0;
+
+      p {
+        margin-bottom: 0;
+        font-style: italic;
+        color: $color-gray-600;
+      }
+    }
+
+    hr {
+      border: none;
+      border-top: 2px solid $color-gray-200;
+      margin: $spacing-10 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: $spacing-6;
+      font-size: $font-size-sm;
+      overflow-x: auto;
+      display: block;
+
+      @include respond-to('md') {
+        display: table;
+        font-size: $font-size-base;
+      }
+    }
+
+    th {
+      background-color: $color-primary;
+      color: $color-white;
+      font-weight: $font-weight-semibold;
+      padding: $spacing-3 $spacing-4;
+      text-align: left;
+      font-size: $font-size-sm;
+    }
+
+    td {
+      padding: $spacing-3 $spacing-4;
+      border-bottom: 1px solid $color-gray-200;
+      color: $color-gray-700;
+    }
+
+    tr:nth-child(even) td {
+      background-color: $color-off-white;
+    }
+
+    code {
+      font-family: monospace;
+      font-size: 0.9em;
+      background-color: $color-gray-100;
+      padding: 2px 6px;
+      border-radius: $radius-sm;
+      color: $color-primary-dark;
+    }
+
+    pre {
+      background-color: $color-gray-800;
+      color: $color-gray-100;
+      padding: $spacing-6;
+      border-radius: $radius-lg;
+      overflow-x: auto;
+      margin-bottom: $spacing-6;
+
+      code {
+        background: none;
+        padding: 0;
+        color: inherit;
+      }
+    }
+  }
+
+  // ---- Share Strip ----
+  .post-share {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+    margin-top: $spacing-10;
+    padding-top: $spacing-6;
+    border-top: 1px solid $color-gray-200;
+    flex-wrap: wrap;
+
+    &__label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-gray-600;
+    }
+
+    &__actions {
+      display: flex;
+      gap: $spacing-3;
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-2;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-gray-600;
+      background-color: $color-gray-100;
+      padding: $spacing-2 $spacing-4;
+      border-radius: $radius-full;
+      text-decoration: none;
+      transition: all $transition-fast;
+
+      &:hover {
+        background-color: $color-primary;
+        color: $color-white;
+      }
+    }
+  }
+
+  // ---- Sidebar ----
+  .post-sidebar {
+    @include flex-column;
+    gap: $spacing-6;
+    position: sticky;
+    top: 120px;
+  }
+
+  .sidebar-card {
+    background-color: $color-white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-sm;
+    padding: $spacing-6;
+
+    &--author {
+      display: flex;
+      gap: $spacing-4;
+      align-items: flex-start;
+      border-top: 3px solid $color-accent;
+    }
+
+    &__author-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: $radius-full;
+      background-color: rgba($color-primary, 0.08);
+      @include flex-center;
+      color: $color-primary;
+      flex-shrink: 0;
+    }
+
+    &__author-label {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-medium;
+      color: $color-gray-500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: $spacing-1;
+    }
+
+    &__author-name {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-2;
+    }
+
+    &__author-bio {
+      font-size: $font-size-sm;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+    }
+
+    &__title {
+      font-size: $font-size-base;
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-4;
+    }
+
+    &__info {
+      list-style: none;
+      @include flex-column;
+      gap: $spacing-3;
+      margin-bottom: $spacing-4;
+    }
+
+    &__info-item {
+      @include flex-between;
+      padding-bottom: $spacing-3;
+      border-bottom: 1px solid $color-gray-100;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+
+    &__info-label {
+      font-size: $font-size-sm;
+      color: $color-gray-500;
+    }
+
+    &__info-value {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $color-gray-700;
+    }
+
+    &__tags {
+      display: flex;
+      gap: $spacing-2;
+      flex-wrap: wrap;
+    }
+
+    &__tag {
+      font-size: $font-size-xs;
+      color: $color-gray-500;
+      background-color: $color-gray-100;
+      padding: $spacing-1 $spacing-2;
+      border-radius: $radius-sm;
+    }
+
+    &--cta {
+      background-color: $color-primary-dark;
+      border-top: 3px solid $color-accent;
+    }
+
+    &__cta-title {
+      font-family: $font-family-heading;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-white;
+      margin-bottom: $spacing-3;
+    }
+
+    &__cta-text {
+      font-size: $font-size-sm;
+      color: $color-gray-300;
+      line-height: $line-height-relaxed;
+      margin-bottom: $spacing-5;
+    }
+
+    &__cta-btn {
+      @include button-primary;
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      display: flex;
+      margin-bottom: $spacing-3;
+    }
+
+    &__services-link {
+      display: block;
+      text-align: center;
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  // ---- Related Posts ----
+  .related-posts {
+    background-color: $color-white;
+    padding: $spacing-16 0;
+    border-top: 1px solid $color-gray-200;
+
+    @include respond-to('lg') {
+      padding: $spacing-20 0;
+    }
+
+    &__container {
+      @include container;
+    }
+
+    &__heading {
+      font-family: $font-family-heading;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-10;
+
+      @include respond-to('md') {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: $spacing-6;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include respond-to('lg') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+
+  .related-card {
+    background-color: $color-white;
+    border: 1px solid $color-gray-200;
+    border-radius: $radius-xl;
+    padding: $spacing-6;
+    transition: all $transition-normal;
+
+    &:hover {
+      border-color: $color-accent;
+      box-shadow: $shadow-md;
+    }
+
+    &__meta {
+      display: flex;
+      align-items: center;
+      gap: $spacing-3;
+      margin-bottom: $spacing-3;
+    }
+
+    &__category {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      background-color: rgba($color-primary, 0.08);
+      padding: $spacing-1 $spacing-3;
+      border-radius: $radius-full;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    &__read-time {
+      font-size: $font-size-xs;
+      color: $color-gray-500;
+    }
+
+    &__title {
+      font-family: $font-family-heading;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      line-height: $line-height-tight;
+      margin-bottom: $spacing-3;
+    }
+
+    &__link {
+      color: inherit;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__description {
+      font-size: $font-size-sm;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+      margin-bottom: $spacing-4;
+      @include line-clamp(3);
+    }
+
+    &__footer {
+      @include flex-between;
+      padding-top: $spacing-4;
+      border-top: 1px solid $color-gray-100;
+    }
+
+    &__date {
+      font-size: $font-size-xs;
+      color: $color-gray-500;
+    }
+
+    &__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-1;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-primary;
+      text-decoration: none;
+      transition: all $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+        gap: $spacing-2;
+      }
+    }
+  }
+
+  // ---- Back Nav ----
+  .post-nav {
+    background-color: $color-off-white;
+    padding: $spacing-8 0;
+    border-top: 1px solid $color-gray-200;
+
+    &__container {
+      @include container;
+    }
+
+    &__back {
+      display: inline-flex;
+      align-items: center;
+      gap: $spacing-2;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-gray-600;
+      text-decoration: none;
+      transition: all $transition-fast;
+
+      &:hover {
+        color: $color-primary;
+        gap: $spacing-3;
+      }
+    }
+  }
+</style>
