@@ -1,0 +1,401 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Card from '../components/Card.astro';
+
+const contactMethods = [
+  {
+    title: 'Call',
+    value: '(866) TAX-1139',
+    link: 'tel:8668291139',
+    description: 'Monday–Friday 8am – 5pm CT',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+  },
+  {
+    title: 'Email',
+    value: 'solutions@ITCTax.com',
+    link: 'mailto:solutions@ITCTax.com',
+    description: 'Send us a message',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+  },
+  {
+    title: 'Schedule',
+    value: 'Book a Call',
+    link: '/contact#form',
+    description: '15-minute intro; no obligation',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  },
+];
+
+const offices = [
+  {
+    city: 'Houston',
+    phone: '(281) 481-1200',
+    address: '13105 Northwest FWY, STE #1115, Houston, TX 77040',
+    isPrimary: true,
+  },
+  {
+    city: 'Austin',
+    phone: '(512) 732-9898',
+    address: '506 W US HWY 290 #200 Austin, TX 78735',
+    isPrimary: false,
+  },
+  {
+    city: 'DFW',
+    phone: '(817) 350-4800',
+    address: 'By Appointment Only',
+    isPrimary: false,
+  },
+  {
+    city: 'Midland',
+    phone: '(432) 303-4722',
+    address: '200 N Loraine St, Suite #1323, Midland, TX 79701',
+    isPrimary: false,
+  },
+];
+---
+
+<BaseLayout 
+  title="Contact" 
+  description="Contact ITC Tax for property tax consulting services. Call (866) TAX-1139 or email solutions@ITCTax.com. Offices in Houston, Austin, DFW, and Midland."
+  currentPath="/contact"
+>
+  <Hero 
+    title="Contact ITC"
+    subtitle="Choose your fastest path to ITC"
+    variant="page"
+  />
+
+  <!-- Contact Methods -->
+  <Section padding="md">
+    <div class="contact-methods">
+      {contactMethods.map((method) => (
+        <a href={method.link} class="contact-method">
+          <div class="contact-method__icon" set:html={method.icon} />
+          <span class="contact-method__title">{method.title}</span>
+          <span class="contact-method__value">{method.value}</span>
+          <span class="contact-method__desc">{method.description}</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Contact Form -->
+  <Section id="form" variant="light" padding="lg">
+    <div class="form-section">
+      <div class="form-section__header">
+        <h2 class="form-section__title">Contact Us</h2>
+        <p class="form-section__subtitle">
+          Tell us about your issues and timeline. We'll reply within one business day.
+        </p>
+        <p class="form-section__note">Confidential, commitment-free second opinion.</p>
+      </div>
+
+      <div class="form-section__form">
+        <ContactForm />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Offices -->
+  <Section padding="lg">
+    <div class="offices-section">
+      <div class="offices-header">
+        <h2 class="offices-title">Offices</h2>
+        <p class="offices-subtitle">Texas-based; nationwide representation</p>
+        <div class="offices-credentials">
+          <span>TXCPA #038753</span>
+          <span>TX Senior Tax Consulting #3197</span>
+        </div>
+      </div>
+
+      <div class="offices-grid">
+        {offices.map((office) => (
+          <div class:list={['office-card', { 'office-card--primary': office.isPrimary }]}>
+            <h3 class="office-card__city">{office.city}</h3>
+            <a href={`tel:${office.phone.replace(/\D/g, '')}`} class="office-card__phone">
+              {office.phone}
+            </a>
+            <p class="office-card__address">{office.address}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <!-- Map Placeholder -->
+  <Section variant="light" padding="sm">
+    <div class="map-placeholder">
+      <div class="map-placeholder__content">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <p>Texas-based with nationwide representation across all 50 states</p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  // Contact Methods
+  .contact-methods {
+    display: grid;
+    gap: $spacing-6;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .contact-method {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: $spacing-8;
+    background-color: $color-off-white;
+    border-radius: $radius-lg;
+    text-decoration: none;
+    transition: all $transition-normal;
+    border: 2px solid transparent;
+
+    &:hover {
+      background-color: $color-white;
+      border-color: $color-primary;
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+
+      .contact-method__icon {
+        background-color: $color-accent;
+        color: $color-primary-dark;
+      }
+    }
+
+    &__icon {
+      width: 64px;
+      height: 64px;
+      border-radius: $radius-full;
+      background-color: $color-primary;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: $spacing-4;
+      transition: all $transition-normal;
+
+      :global(svg) {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    &__title {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-gray-500;
+      margin-bottom: $spacing-2;
+    }
+
+    &__value {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-2;
+
+      @include respond-to('md') {
+        font-size: $font-size-2xl;
+      }
+    }
+
+    &__desc {
+      font-size: $font-size-sm;
+      color: $color-gray-500;
+    }
+  }
+
+  // Form Section
+  .form-section {
+    max-width: 900px;
+    margin: 0 auto;
+
+    &__header {
+      text-align: center;
+      margin-bottom: $spacing-10;
+    }
+
+    &__title {
+      font-size: $font-size-3xl;
+      margin-bottom: $spacing-4;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    &__subtitle {
+      font-size: $font-size-lg;
+      color: $color-gray-600;
+      margin-bottom: $spacing-2;
+    }
+
+    &__note {
+      font-size: $font-size-sm;
+      color: $color-accent;
+      font-weight: $font-weight-semibold;
+      margin: 0;
+    }
+
+    &__form {
+      background-color: $color-white;
+      padding: $spacing-8;
+      border-radius: $radius-lg;
+      box-shadow: $shadow-lg;
+
+      @include respond-to('md') {
+        padding: $spacing-10;
+      }
+    }
+  }
+
+  // Offices Section
+  .offices-section {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .offices-header {
+    text-align: center;
+    margin-bottom: $spacing-10;
+  }
+
+  .offices-title {
+    font-size: $font-size-3xl;
+    margin-bottom: $spacing-2;
+  }
+
+  .offices-subtitle {
+    font-size: $font-size-lg;
+    color: $color-gray-600;
+    margin-bottom: $spacing-4;
+  }
+
+  .offices-credentials {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-6;
+    flex-wrap: wrap;
+
+    span {
+      font-size: $font-size-sm;
+      color: $color-gray-500;
+      padding: $spacing-2 $spacing-4;
+      background-color: $color-off-white;
+      border-radius: $radius-full;
+    }
+  }
+
+  .offices-grid {
+    display: grid;
+    gap: $spacing-6;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .office-card {
+    padding: $spacing-6;
+    background-color: $color-off-white;
+    border-radius: $radius-lg;
+    text-align: center;
+    transition: all $transition-normal;
+
+    &:hover {
+      background-color: $color-white;
+      box-shadow: $shadow-md;
+    }
+
+    &--primary {
+      background-color: $color-primary;
+
+      &:hover {
+        background-color: $color-primary-light;
+      }
+
+      .office-card__city {
+        color: $color-white;
+      }
+
+      .office-card__phone {
+        color: $color-accent;
+      }
+
+      .office-card__address {
+        color: $color-gray-300;
+      }
+    }
+
+    &__city {
+      font-family: $font-family-primary;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-2;
+    }
+
+    &__phone {
+      display: block;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-primary;
+      text-decoration: none;
+      margin-bottom: $spacing-3;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__address {
+      font-size: $font-size-sm;
+      color: $color-gray-500;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+
+  // Map Placeholder
+  .map-placeholder {
+    background-color: $color-gray-100;
+    border-radius: $radius-lg;
+    padding: $spacing-16;
+
+    &__content {
+      text-align: center;
+      color: $color-gray-500;
+
+      svg {
+        width: 48px;
+        height: 48px;
+        margin-bottom: $spacing-4;
+      }
+
+      p {
+        font-size: $font-size-lg;
+        margin: 0;
+      }
+    }
+  }
+</style>

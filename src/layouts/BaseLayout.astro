@@ -1,0 +1,102 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.scss';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  currentPath?: string;
+}
+
+const { 
+  title, 
+  description, 
+  canonicalUrl,
+  ogImage = '/images/og-image.jpg',
+  currentPath = Astro.url.pathname
+} = Astro.props;
+
+const siteTitle = 'ITC Tax';
+const fullTitle = title === 'Home' ? `Property Tax Consultants | ${siteTitle}` : `${title} - ${siteTitle}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    
+    <!-- SEO -->
+    <title>{fullTitle}</title>
+    <link rel="canonical" href={canonicalUrl || Astro.url.href} />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:site_name" content={siteTitle} />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1a365d" />
+    
+    <!-- Additional SEO -->
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="ITC Tax" />
+    <meta name="keywords" content="property tax consultants, tax appeals, property tax reduction, commercial property tax, industrial property tax" />
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "ITC Tax",
+        "description": "Property Tax Consultants delivering measurable results for capital-intensive companies.",
+        "url": "https://itctax.com",
+        "telephone": "+1-866-829-1139",
+        "email": "solutions@itctax.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "13105 Northwest FWY, STE #1115",
+          "addressLocality": "Houston",
+          "addressRegion": "TX",
+          "postalCode": "77040",
+          "addressCountry": "US"
+        },
+        "areaServed": "United States",
+        "serviceType": ["Property Tax Consulting", "Tax Appeals", "Valuation Services"]
+      }
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <Header currentPath={currentPath} />
+    
+    <main id="main-content">
+      <slot />
+    </main>
+    
+    <Footer />
+  </body>
+</html>

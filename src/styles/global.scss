@@ -1,0 +1,225 @@
+// ===========================================
+// GLOBAL STYLES - ITC Tax Website
+// ===========================================
+
+@use 'abstracts' as *;
+
+// CSS Reset & Base
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $font-family-primary;
+  font-size: $font-size-base;
+  line-height: $line-height-relaxed;
+  color: $color-gray-700;
+  background-color: $color-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  @include heading-style;
+  margin-bottom: $spacing-4;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+  
+  @include respond-to('md') {
+    font-size: $font-size-5xl;
+  }
+  
+  @include respond-to('lg') {
+    font-size: $font-size-6xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-3xl;
+  
+  @include respond-to('md') {
+    font-size: $font-size-4xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-2xl;
+  
+  @include respond-to('md') {
+    font-size: $font-size-3xl;
+  }
+}
+
+h4 {
+  font-size: $font-size-xl;
+  
+  @include respond-to('md') {
+    font-size: $font-size-2xl;
+  }
+}
+
+p {
+  margin-bottom: $spacing-4;
+  text-wrap: pretty;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $color-primary-light;
+  }
+  
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+// Utility Classes
+.container {
+  @include container;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-accent {
+  color: $color-accent;
+}
+
+.text-primary {
+  color: $color-primary;
+}
+
+// Section Backgrounds
+.section {
+  @include section-padding;
+}
+
+.section--light {
+  background-color: $color-off-white;
+}
+
+.section--dark {
+  background-color: $color-primary-dark;
+  color: $color-white;
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: $color-white;
+  }
+  
+  p {
+    color: $color-gray-300;
+  }
+}
+
+.section--primary {
+  background-color: $color-primary;
+  color: $color-white;
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: $color-white;
+  }
+}
+
+// Skip Link (Accessibility)
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: $spacing-4;
+  z-index: $z-tooltip;
+  padding: $spacing-3 $spacing-6;
+  background-color: $color-primary;
+  color: $color-white;
+  border-radius: $radius-md;
+  
+  &:focus {
+    top: $spacing-4;
+  }
+}
+
+// Selection
+::selection {
+  background-color: $color-primary;
+  color: $color-white;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-gray-400;
+  border-radius: $radius-full;
+  
+  &:hover {
+    background: $color-gray-500;
+  }
+}
+
+// Focus Visible
+:focus-visible {
+  @include focus-ring;
+}
+
+// Reduced Motion
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

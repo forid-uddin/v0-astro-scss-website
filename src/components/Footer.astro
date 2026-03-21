@@ -1,0 +1,309 @@
+---
+const currentYear = new Date().getFullYear();
+
+const quickLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About Us' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const services = [
+  { href: '/services#property-tax', label: 'Property Tax Appeals' },
+  { href: '/services#compliance', label: 'Valuation & Compliance' },
+  { href: '/services#incentives', label: 'Site Selection & Incentives' },
+  { href: '/services#sales-tax', label: 'Sales & Use Tax Review' },
+];
+
+const offices = [
+  { city: 'Houston', phone: '(281) 481-1200' },
+  { city: 'Austin', phone: '(512) 732-9898' },
+  { city: 'DFW', phone: '(817) 350-4800' },
+  { city: 'Midland', phone: '(432) 303-4722' },
+];
+---
+
+<footer class="footer">
+  <div class="footer__main">
+    <div class="footer__container">
+      <div class="footer__grid">
+        <!-- Brand Column -->
+        <div class="footer__brand">
+          <a href="/" class="footer__logo">
+            <span class="footer__logo-text">ITC</span>
+            <span class="footer__logo-sub">TAX</span>
+          </a>
+          <p class="footer__tagline">
+            Property Tax Consultants delivering measurable results for capital-intensive companies nationwide.
+          </p>
+          <div class="footer__credentials">
+            <span>TXCPA #038753</span>
+            <span>TX Senior Tax Consulting #3197</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer__column">
+          <h3 class="footer__heading">Quick Links</h3>
+          <ul class="footer__list" role="list">
+            {quickLinks.map((link) => (
+              <li>
+                <a href={link.href} class="footer__link">{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer__column">
+          <h3 class="footer__heading">Services</h3>
+          <ul class="footer__list" role="list">
+            {services.map((link) => (
+              <li>
+                <a href={link.href} class="footer__link">{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer__column">
+          <h3 class="footer__heading">Contact Us</h3>
+          <div class="footer__contact">
+            <a href="tel:8668291139" class="footer__phone">(866) TAX-1139</a>
+            <a href="mailto:solutions@ITCTax.com" class="footer__email">solutions@ITCTax.com</a>
+          </div>
+          <div class="footer__offices">
+            <h4 class="footer__subheading">Offices</h4>
+            <ul class="footer__office-list" role="list">
+              {offices.map((office) => (
+                <li class="footer__office">
+                  <span class="footer__office-city">{office.city}</span>
+                  <a href={`tel:${office.phone.replace(/\D/g, '')}`} class="footer__office-phone">
+                    {office.phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="footer__container">
+      <div class="footer__bottom-content">
+        <p class="footer__copyright">
+          &copy; {currentYear} ITC Tax. All rights reserved.
+        </p>
+        <p class="footer__disclaimer">
+          Texas-based; nationwide representation
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .footer {
+    background-color: $color-primary-dark;
+    color: $color-white;
+
+    &__main {
+      padding: $spacing-16 0;
+
+      @include respond-to('lg') {
+        padding: $spacing-20 0;
+      }
+    }
+
+    &__container {
+      @include container;
+    }
+
+    &__grid {
+      display: grid;
+      gap: $spacing-10;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include respond-to('lg') {
+        grid-template-columns: 1.5fr repeat(3, 1fr);
+        gap: $spacing-12;
+      }
+    }
+
+    &__brand {
+      @include respond-to('md') {
+        grid-column: span 2;
+      }
+
+      @include respond-to('lg') {
+        grid-column: span 1;
+      }
+    }
+
+    &__logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: $spacing-1;
+      text-decoration: none;
+      margin-bottom: $spacing-4;
+    }
+
+    &__logo-text {
+      font-family: $font-family-heading;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $color-white;
+      letter-spacing: 0.05em;
+    }
+
+    &__logo-sub {
+      font-family: $font-family-primary;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-accent;
+      letter-spacing: 0.1em;
+    }
+
+    &__tagline {
+      color: $color-gray-300;
+      font-size: $font-size-base;
+      line-height: $line-height-relaxed;
+      margin-bottom: $spacing-6;
+      max-width: 320px;
+    }
+
+    &__credentials {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-1;
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+    }
+
+    &__column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__heading {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-white;
+      margin-bottom: $spacing-5;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-3;
+    }
+
+    &__link {
+      color: $color-gray-300;
+      font-size: $font-size-base;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__contact {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-3;
+      margin-bottom: $spacing-6;
+    }
+
+    &__phone {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-accent;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent-light;
+      }
+    }
+
+    &__email {
+      color: $color-gray-300;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__subheading {
+      font-family: $font-family-primary;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-gray-400;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: $spacing-3;
+    }
+
+    &__office-list {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-2;
+    }
+
+    &__office {
+      display: flex;
+      justify-content: space-between;
+      gap: $spacing-4;
+      font-size: $font-size-sm;
+    }
+
+    &__office-city {
+      color: $color-gray-300;
+    }
+
+    &__office-phone {
+      color: $color-gray-400;
+      text-decoration: none;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__bottom {
+      border-top: 1px solid rgba($color-white, 0.1);
+      padding: $spacing-6 0;
+    }
+
+    &__bottom-content {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-2;
+      text-align: center;
+
+      @include respond-to('md') {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    &__copyright,
+    &__disclaimer {
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+      margin: 0;
+    }
+  }
+</style>

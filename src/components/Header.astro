@@ -1,0 +1,360 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="header" id="header">
+  <div class="header__container">
+    <a href="/" class="header__logo" aria-label="ITC Tax - Home">
+      <span class="header__logo-text">ITC</span>
+      <span class="header__logo-sub">TAX</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Main navigation">
+      <ul class="header__nav-list" role="list">
+        {navLinks.map((link) => (
+          <li class="header__nav-item">
+            <a 
+              href={link.href} 
+              class:list={['header__nav-link', { 'header__nav-link--active': currentPath === link.href }]}
+              aria-current={currentPath === link.href ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a href="/contact" class="header__cta">Get Started</a>
+    </div>
+
+    <button 
+      class="header__mobile-toggle" 
+      aria-label="Toggle mobile menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="header__mobile-icon"></span>
+    </button>
+  </div>
+
+  <div class="header__mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile navigation">
+      <ul class="header__mobile-list" role="list">
+        {navLinks.map((link) => (
+          <li class="header__mobile-item">
+            <a 
+              href={link.href} 
+              class:list={['header__mobile-link', { 'header__mobile-link--active': currentPath === link.href }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li class="header__mobile-item">
+          <a href="/contact" class="header__mobile-cta">Get Started</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('header');
+  const mobileToggle = document.querySelector('.header__mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  // Mobile menu toggle
+  mobileToggle?.addEventListener('click', () => {
+    const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+    mobileToggle.setAttribute('aria-expanded', String(!isExpanded));
+    mobileMenu?.setAttribute('aria-hidden', String(isExpanded));
+    header?.classList.toggle('header--menu-open');
+    document.body.style.overflow = isExpanded ? '' : 'hidden';
+  });
+
+  // Sticky header on scroll
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 100) {
+      header?.classList.add('header--scrolled');
+    } else {
+      header?.classList.remove('header--scrolled');
+    }
+    
+    if (currentScroll > lastScroll && currentScroll > 200) {
+      header?.classList.add('header--hidden');
+    } else {
+      header?.classList.remove('header--hidden');
+    }
+    
+    lastScroll = currentScroll;
+  });
+</script>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: $z-fixed;
+    background-color: transparent;
+    transition: all $transition-normal;
+
+    &--scrolled {
+      background-color: rgba($color-white, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: $shadow-md;
+
+      .header__logo-text,
+      .header__logo-sub {
+        color: $color-primary-dark;
+      }
+
+      .header__nav-link {
+        color: $color-gray-700;
+
+        &:hover,
+        &--active {
+          color: $color-primary;
+        }
+      }
+
+      .header__mobile-icon,
+      .header__mobile-icon::before,
+      .header__mobile-icon::after {
+        background-color: $color-primary-dark;
+      }
+    }
+
+    &--hidden {
+      transform: translateY(-100%);
+    }
+
+    &--menu-open {
+      background-color: $color-white;
+
+      .header__mobile-icon {
+        background-color: transparent;
+
+        &::before {
+          transform: rotate(45deg);
+          top: 0;
+        }
+
+        &::after {
+          transform: rotate(-45deg);
+          bottom: 0;
+        }
+      }
+    }
+
+    &__container {
+      @include container;
+      @include flex-between;
+      height: 80px;
+
+      @include respond-to('lg') {
+        height: 100px;
+      }
+    }
+
+    &__logo {
+      display: flex;
+      align-items: baseline;
+      gap: $spacing-1;
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    &__logo-text {
+      font-family: $font-family-heading;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      color: $color-white;
+      letter-spacing: 0.05em;
+      transition: color $transition-normal;
+
+      @include respond-to('lg') {
+        font-size: $font-size-3xl;
+      }
+    }
+
+    &__logo-sub {
+      font-family: $font-family-primary;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-accent;
+      letter-spacing: 0.1em;
+      transition: color $transition-normal;
+    }
+
+    &__nav {
+      display: none;
+
+      @include respond-to('lg') {
+        display: block;
+      }
+    }
+
+    &__nav-list {
+      display: flex;
+      gap: $spacing-8;
+    }
+
+    &__nav-link {
+      font-size: $font-size-base;
+      font-weight: $font-weight-medium;
+      color: $color-white;
+      text-decoration: none;
+      padding: $spacing-2 0;
+      position: relative;
+      transition: color $transition-fast;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: $color-accent;
+        transition: width $transition-normal;
+      }
+
+      &:hover,
+      &--active {
+        color: $color-accent;
+
+        &::after {
+          width: 100%;
+        }
+      }
+    }
+
+    &__actions {
+      display: none;
+
+      @include respond-to('lg') {
+        display: block;
+      }
+    }
+
+    &__cta {
+      @include button-primary;
+      padding: $spacing-3 $spacing-6;
+      font-size: $font-size-sm;
+    }
+
+    &__mobile-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+
+      @include respond-to('lg') {
+        display: none;
+      }
+    }
+
+    &__mobile-icon {
+      position: relative;
+      width: 24px;
+      height: 2px;
+      background-color: $color-white;
+      transition: background-color $transition-fast;
+
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        width: 24px;
+        height: 2px;
+        background-color: $color-white;
+        transition: all $transition-normal;
+      }
+
+      &::before {
+        top: -8px;
+      }
+
+      &::after {
+        bottom: -8px;
+      }
+    }
+
+    &__mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: $color-white;
+      padding-top: 100px;
+      transform: translateX(100%);
+      transition: transform $transition-normal;
+      overflow-y: auto;
+
+      &[aria-hidden="false"] {
+        transform: translateX(0);
+      }
+
+      @include respond-to('lg') {
+        display: none;
+      }
+    }
+
+    &__mobile-list {
+      @include flex-column;
+      padding: $spacing-6;
+      gap: $spacing-2;
+    }
+
+    &__mobile-link {
+      display: block;
+      padding: $spacing-4;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-medium;
+      color: $color-gray-700;
+      text-decoration: none;
+      border-radius: $radius-md;
+      transition: all $transition-fast;
+
+      &:hover,
+      &--active {
+        background-color: $color-off-white;
+        color: $color-primary;
+      }
+    }
+
+    &__mobile-cta {
+      @include button-primary;
+      display: block;
+      text-align: center;
+      margin-top: $spacing-4;
+    }
+  }
+</style>

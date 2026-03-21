@@ -1,0 +1,59 @@
+---
+interface Props {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+const { value, label, description } = Astro.props;
+---
+
+<div class="stat-card">
+  <div class="stat-card__value">{value}</div>
+  <div class="stat-card__label">{label}</div>
+  {description && <p class="stat-card__description">{description}</p>}
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .stat-card {
+    text-align: center;
+    padding: $spacing-6;
+
+    @include respond-to('md') {
+      padding: $spacing-8;
+    }
+
+    &__value {
+      font-family: $font-family-heading;
+      font-size: $font-size-4xl;
+      font-weight: $font-weight-bold;
+      color: $color-accent;
+      line-height: 1;
+      margin-bottom: $spacing-2;
+
+      @include respond-to('md') {
+        font-size: $font-size-5xl;
+      }
+    }
+
+    &__label {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-white;
+      margin-bottom: $spacing-2;
+
+      @include respond-to('md') {
+        font-size: $font-size-xl;
+      }
+    }
+
+    &__description {
+      font-size: $font-size-sm;
+      color: $color-gray-300;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+  }
+</style>

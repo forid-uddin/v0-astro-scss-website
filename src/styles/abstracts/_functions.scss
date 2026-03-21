@@ -1,0 +1,26 @@
+// ===========================================
+// FUNCTIONS
+// ===========================================
+
+@use 'sass:math';
+@use 'sass:color';
+
+// Convert px to rem
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+// Convert px to em
+@function em($pixels, $context: 16) {
+  @return math.div($pixels, $context) * 1em;
+}
+
+// Lighten color
+@function tint($color, $percentage) {
+  @return color.mix(white, $color, $percentage);
+}
+
+// Darken color
+@function shade($color, $percentage) {
+  @return color.mix(black, $color, $percentage);
+}

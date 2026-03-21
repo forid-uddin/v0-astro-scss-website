@@ -1,0 +1,667 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import FAQ from '../components/FAQ.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+
+const processSteps = [
+  {
+    number: '01',
+    title: 'Get the Facts',
+    description: 'Quick call to confirm properties, jurisdictions, deadlines, and goals. You send the documents; we build the baseline.',
+  },
+  {
+    number: '02',
+    title: 'Do the Math and Defend the Value',
+    description: 'Our team evaluates your assets and comparable properties, identifies depreciation and obsolescence, and builds a defensible valuation.',
+  },
+  {
+    number: '03',
+    title: 'Stay Ahead',
+    description: 'ITC Tax keeps you fully compliant with all state and local tax deadlines. We proactively monitor requirements and preserve your appeal rights.',
+  },
+];
+
+const industries = [
+  'Industrial',
+  'Energy',
+  'High-Tech',
+  'Manufacturing',
+  'Commercial Real Estate',
+  'Midstream',
+  'Chemicals/Refining',
+  'Cement & Aggregates',
+  'Steel/Pipe',
+  'Data Centers & Semiconductors',
+  'Food & Beverage',
+  'Multi-Family',
+  'Retail',
+  'Power Generation',
+  'Oil & Gas Storage',
+  'Renewables',
+  'Tier 1 Automotive',
+  'Warehousing',
+];
+
+const faqs = [
+  {
+    question: 'What do you need from us to start?',
+    answer: 'Documents: an asset list (fixed asset register/depreciation schedule) and prior-year renditions, notice values, and any current documents received from the local assessor.',
+  },
+  {
+    question: 'Will you need an agent authorization?',
+    answer: 'Not to start PTO. Some jurisdictions require authorization later for filings or appeals—we will not contact any assessor without your authorization.',
+  },
+  {
+    question: 'When should we appeal an assessment?',
+    answer: 'Appeal windows are strict and jurisdiction-specific. Preserve rights early; prioritize by materiality and win probability.',
+  },
+  {
+    question: 'How long do you retain our documents?',
+    answer: 'Draft PTO workpapers are deleted after 60 days if not engaged; when engaged, final workpapers are retained 2 years (subject to legal/contractual requirements).',
+  },
+  {
+    question: 'Do we have to switch advisors if ITC conducts a PTO review?',
+    answer: 'No. PTO is a confidential, commitment-free second opinion. You decide next steps.',
+  },
+  {
+    question: 'What fee structures do you offer?',
+    answer: 'Contingency, fixed, or hybrid—aligned to your priorities, with clear scope and milestones.',
+  },
+];
+---
+
+<BaseLayout 
+  title="Services" 
+  description="End-to-end property tax services including compliance, appeals, valuation, site selection, incentives, and sales & use tax review."
+  currentPath="/services"
+>
+  <Hero 
+    title="Industrial & Commercial Property Tax Services"
+    subtitle="Texas-built, nationally proven, trusted globally. Former county appraisers, Big 4 alumni, CMIs, CPAs, and ex-Property Tax Managers deliver end-to-end defense—compliance through appeals and litigation support."
+    primaryCta={{ text: 'Property Tax Optimization', href: '/contact' }}
+    secondaryCta={{ text: 'Talk to an Expert', href: '/contact' }}
+    variant="page"
+  />
+
+  <!-- Main Services Section -->
+  <Section id="property-tax" padding="lg">
+    <div class="service-detail">
+      <div class="service-detail__header">
+        <span class="service-detail__eyebrow">Core Service</span>
+        <h2 class="service-detail__title">Property Tax — Compliance, Assessment Analysis, and Appeals</h2>
+        <p class="service-detail__intro">End-to-end management of real and personal property across all jurisdictions.</p>
+      </div>
+
+      <div class="service-detail__grid">
+        <Card variant="bordered" padding="lg">
+          <h3 class="service-card-title">Compliance</h3>
+          <p>Prepare, file, and track renditions/returns; asset reconciliation; situs and exemption reviews.</p>
+        </Card>
+
+        <Card variant="bordered" padding="lg">
+          <h3 class="service-card-title">Administrative Remedies</h3>
+          <p>Valuation strategies reviewing comparables, market trends, replacement cost, all forms of depreciation to reduce values proactively or through hearings.</p>
+        </Card>
+
+        <Card variant="bordered" padding="lg">
+          <h3 class="service-card-title">Litigation Support & Arbitration</h3>
+          <p>Expert prep with counsel; independent appraisers when needed; cost-effective arbitration for eligible values.</p>
+        </Card>
+
+        <Card variant="bordered" padding="lg">
+          <h3 class="service-card-title">Portfolio Strategy</h3>
+          <p>Forecasting, multi-state optimization, M&A/capex modeling, and deadline control.</p>
+        </Card>
+      </div>
+
+      <div class="value-drivers">
+        <h3 class="value-drivers__title">What Moves the Number</h3>
+        <div class="value-drivers__grid">
+          <div class="value-driver">
+            <h4>Assets</h4>
+            <p>CIP status on lien date; idle/underutilized equipment; leasehold improvements classification; IT vs. MEP lives; remove intangibles</p>
+          </div>
+          <div class="value-driver">
+            <h4>Incentives & Exemptions</h4>
+            <p>Statutory Incentives & Abatements, Exemptions for Inventory Freeport and/or Interstate Commerce, Pollution Control</p>
+          </div>
+          <div class="value-driver">
+            <h4>Valuation Adjusters</h4>
+            <p>Physical Depreciation, Functional and Economical Obsolescence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Case Study -->
+  <Section variant="light" padding="md">
+    <TestimonialCard 
+      quote="Electronics manufacturer achieved a $24M reduction (47%) through economic life adjustment, removal of intangible assets, CIP/idle equipment correction, and adjustment to inventory."
+      company="Electronics Manufacturer"
+      location="Williamson County, TX"
+      result="$24M Reduction"
+    />
+  </Section>
+
+  <!-- Sales & Use Tax -->
+  <Section id="sales-tax" padding="lg">
+    <div class="service-detail">
+      <div class="service-detail__header">
+        <span class="service-detail__eyebrow">Indirect Tax</span>
+        <h2 class="service-detail__title">Sales & Use Tax Review</h2>
+      </div>
+
+      <div class="service-detail__content">
+        <ul class="service-list">
+          <li>Reviews & recoveries to capture overpayments and manage exposure (including manufacturing/direct-use exemptions)</li>
+          <li>Audit & controversy support through appeal, with documentation aligned to jurisdictional rules</li>
+          <li>Capex alignment with property tax treatment on major projects</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Site Location & Incentives -->
+  <Section id="incentives" variant="light" padding="lg">
+    <div class="service-detail">
+      <div class="service-detail__header">
+        <span class="service-detail__eyebrow">Strategic Planning</span>
+        <h2 class="service-detail__title">Site Location & Incentives</h2>
+      </div>
+
+      <div class="service-detail__content">
+        <ul class="service-list">
+          <li>Jurisdiction screening with comparative total tax impact</li>
+          <li>Incentives identification & negotiation aligned to development timelines; we prepare and file all required documentation</li>
+          <li>Post-award compliance tracking to protect benefits</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- CPA Partnership -->
+  <Section padding="lg">
+    <div class="partnership">
+      <div class="partnership__content">
+        <span class="partnership__eyebrow">For Accounting Firms</span>
+        <h2 class="partnership__title">Strategic Partnering for CPA & Accounting Firms</h2>
+        <p class="partnership__text">
+          Extend your SALT bench without adding headcount. Keep the relationship; we supply the property-tax specialty—white-label or co-brand.
+        </p>
+      </div>
+
+      <div class="partnership__benefits">
+        <h3>Why Firms Choose ITC</h3>
+        <ul class="benefit-list">
+          <li>
+            <strong>Protect & Grow Accounts</strong>
+            <span>Plug the property-tax gap; expand advisory revenue</span>
+          </li>
+          <li>
+            <strong>On-Demand Specialists</strong>
+            <span>Former county appraisers, Big 4 alumni, CPAs, CMIs; access to independent appraisers/engineers and counsel, nationwide</span>
+          </li>
+          <li>
+            <strong>Defensible Outputs</strong>
+            <span>Audit-ready workpapers; hearing/litigation-ready files; board-ready summaries</span>
+          </li>
+          <li>
+            <strong>Disciplined & Conflict-Checked</strong>
+            <span>NDAs, documented scope/assumptions, reporting cadence</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Property Tax Optimization -->
+  <Section id="pto" variant="dark" padding="lg">
+    <div class="pto">
+      <div class="pto__content">
+        <span class="pto__badge">Independent Second Opinion</span>
+        <h2 class="pto__title">Property Tax Optimization (PTO)</h2>
+        <p class="pto__text">
+          A confidential, commitment-free second opinion that surfaces missed savings—without disrupting current relationships.
+        </p>
+
+        <div class="pto__details">
+          <div class="pto__detail">
+            <h4>What We Review</h4>
+            <p>Asset list (fixed asset register/depreciation schedule) and prior-year renditions (plus inventory where relevant).</p>
+          </div>
+          <div class="pto__detail">
+            <h4>What You Receive</h4>
+            <p>A 2–3 page executive-ready findings memo with quantified opportunities, assumptions, and next-step options, plus an appeal action plan.</p>
+          </div>
+          <div class="pto__detail">
+            <h4>How It Starts</h4>
+            <p>Document intake. Private process; you decide next steps after the findings.</p>
+          </div>
+        </div>
+
+        <p class="pto__note">We will not contact any assessor without your authorization.</p>
+
+        <Button href="/contact" variant="primary" size="lg">
+          Request Property Tax Optimization
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <!-- How We Work -->
+  <Section padding="lg">
+    <SectionHeader 
+      title="How We Work"
+      description="A straightforward process designed to deliver results efficiently."
+    />
+
+    <div class="process-grid">
+      {processSteps.map((step) => (
+        <div class="process-step">
+          <span class="process-step__number">{step.number}</span>
+          <h3 class="process-step__title">{step.title}</h3>
+          <p class="process-step__text">{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Industries -->
+  <Section variant="light" padding="md">
+    <SectionHeader 
+      eyebrow="Industries"
+      title="Industrial • Energy • High-Tech • Manufacturing • Commercial Real Estate"
+    />
+
+    <div class="industries-wrap">
+      {industries.map((industry) => (
+        <span class="industry-pill">{industry}</span>
+      ))}
+    </div>
+  </Section>
+
+  <!-- FAQs -->
+  <Section padding="lg">
+    <SectionHeader 
+      title="Frequently Asked Questions"
+    />
+    <FAQ items={faqs} />
+  </Section>
+
+  <!-- CTA -->
+  <Section variant="primary" padding="lg">
+    <div class="cta-wrap">
+      <h2 class="cta-title">Ready to Get Started?</h2>
+      <p class="cta-text">Talk to a property tax expert today.</p>
+      <div class="cta-buttons">
+        <Button href="/contact" variant="primary" size="lg">Property Tax Optimization</Button>
+        <Button href="/contact" variant="outline" size="lg" class="cta-outline">Talk to an Expert</Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  // Service Detail
+  .service-detail {
+    &__header {
+      margin-bottom: $spacing-10;
+    }
+
+    &__eyebrow {
+      display: inline-block;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-accent;
+      margin-bottom: $spacing-3;
+    }
+
+    &__title {
+      font-size: $font-size-3xl;
+      margin-bottom: $spacing-4;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    &__intro {
+      font-size: $font-size-lg;
+      color: $color-gray-600;
+      max-width: 700px;
+    }
+
+    &__grid {
+      display: grid;
+      gap: $spacing-6;
+      margin-bottom: $spacing-10;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
+  .service-card-title {
+    font-family: $font-family-primary;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary-dark;
+    margin-bottom: $spacing-3;
+  }
+
+  .service-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    max-width: 800px;
+
+    li {
+      position: relative;
+      padding-left: $spacing-8;
+      font-size: $font-size-lg;
+      color: $color-gray-700;
+      line-height: $line-height-relaxed;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 20px;
+        height: 2px;
+        background-color: $color-accent;
+      }
+    }
+  }
+
+  // Value Drivers
+  .value-drivers {
+    padding: $spacing-8;
+    background-color: $color-off-white;
+    border-radius: $radius-lg;
+
+    &__title {
+      font-family: $font-family-primary;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-6;
+    }
+
+    &__grid {
+      display: grid;
+      gap: $spacing-6;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  }
+
+  .value-driver {
+    h4 {
+      font-family: $font-family-primary;
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      margin-bottom: $spacing-2;
+    }
+
+    p {
+      font-size: $font-size-sm;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+
+  // Partnership Section
+  .partnership {
+    display: grid;
+    gap: $spacing-10;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-16;
+    }
+
+    &__eyebrow {
+      display: block;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-accent;
+      margin-bottom: $spacing-3;
+    }
+
+    &__title {
+      font-size: $font-size-3xl;
+      margin-bottom: $spacing-4;
+    }
+
+    &__text {
+      font-size: $font-size-lg;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+    }
+
+    &__benefits h3 {
+      font-family: $font-family-primary;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-6;
+    }
+  }
+
+  .benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-5;
+
+    li {
+      strong {
+        display: block;
+        font-size: $font-size-base;
+        font-weight: $font-weight-semibold;
+        color: $color-primary-dark;
+        margin-bottom: $spacing-1;
+      }
+
+      span {
+        font-size: $font-size-sm;
+        color: $color-gray-600;
+      }
+    }
+  }
+
+  // PTO Section
+  .pto {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+
+    &__badge {
+      display: inline-block;
+      padding: $spacing-2 $spacing-4;
+      background-color: rgba($color-accent, 0.2);
+      color: $color-accent;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      border-radius: $radius-full;
+      margin-bottom: $spacing-4;
+    }
+
+    &__title {
+      font-size: $font-size-3xl;
+      color: $color-white;
+      margin-bottom: $spacing-4;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    &__text {
+      font-size: $font-size-lg;
+      color: $color-gray-300;
+      margin-bottom: $spacing-8;
+    }
+
+    &__details {
+      display: grid;
+      gap: $spacing-6;
+      text-align: left;
+      margin-bottom: $spacing-8;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    &__detail {
+      padding: $spacing-5;
+      background-color: rgba($color-white, 0.05);
+      border-radius: $radius-md;
+      border: 1px solid rgba($color-white, 0.1);
+
+      h4 {
+        font-family: $font-family-primary;
+        font-size: $font-size-base;
+        font-weight: $font-weight-bold;
+        color: $color-accent;
+        margin-bottom: $spacing-2;
+      }
+
+      p {
+        font-size: $font-size-sm;
+        color: $color-gray-300;
+        margin: 0;
+      }
+    }
+
+    &__note {
+      font-size: $font-size-sm;
+      color: $color-gray-400;
+      font-style: italic;
+      margin-bottom: $spacing-6;
+    }
+  }
+
+  // Process Steps
+  .process-grid {
+    display: grid;
+    gap: $spacing-8;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .process-step {
+    position: relative;
+    padding: $spacing-6;
+    background-color: $color-off-white;
+    border-radius: $radius-lg;
+    text-align: center;
+
+    &__number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background-color: $color-primary;
+      color: $color-white;
+      font-family: $font-family-heading;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      border-radius: $radius-full;
+      margin-bottom: $spacing-4;
+    }
+
+    &__title {
+      font-family: $font-family-primary;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-3;
+    }
+
+    &__text {
+      font-size: $font-size-base;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+
+  // Industries
+  .industries-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-3;
+  }
+
+  .industry-pill {
+    padding: $spacing-2 $spacing-4;
+    background-color: $color-white;
+    border: 1px solid $color-gray-200;
+    border-radius: $radius-full;
+    font-size: $font-size-sm;
+    color: $color-gray-700;
+  }
+
+  // CTA
+  .cta-wrap {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: $font-size-3xl;
+    color: $color-white;
+    margin-bottom: $spacing-4;
+  }
+
+  .cta-text {
+    font-size: $font-size-lg;
+    color: rgba($color-white, 0.9);
+    margin-bottom: $spacing-8;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    justify-content: center;
+
+    @include respond-to('sm') {
+      flex-direction: row;
+    }
+  }
+
+  .cta-outline {
+    color: $color-white;
+    border-color: $color-white;
+
+    &:hover {
+      background-color: $color-white;
+      color: $color-primary;
+    }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+}
+
+const { 
+  href, 
+  variant = 'primary', 
+  size = 'md', 
+  type = 'button',
+  disabled = false,
+  fullWidth = false,
+  class: className = ''
+} = Astro.props;
+
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={!href ? type : undefined}
+  disabled={disabled}
+  class:list={[
+    'btn',
+    `btn--${variant}`,
+    `btn--${size}`,
+    { 'btn--full': fullWidth },
+    className
+  ]}
+>
+  <slot />
+</Tag>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-2;
+    font-family: $font-family-primary;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: $radius-md;
+    cursor: pointer;
+    transition: all $transition-normal;
+    white-space: nowrap;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    // Sizes
+    &--sm {
+      padding: $spacing-2 $spacing-4;
+      font-size: $font-size-sm;
+    }
+
+    &--md {
+      padding: $spacing-3 $spacing-6;
+      font-size: $font-size-base;
+    }
+
+    &--lg {
+      padding: $spacing-4 $spacing-8;
+      font-size: $font-size-lg;
+    }
+
+    // Variants
+    &--primary {
+      background-color: $color-accent;
+      color: $color-primary-dark;
+      border-color: $color-accent;
+
+      &:hover:not(:disabled) {
+        background-color: $color-accent-light;
+        border-color: $color-accent-light;
+        transform: translateY(-2px);
+        box-shadow: $shadow-lg;
+      }
+    }
+
+    &--secondary {
+      background-color: $color-primary;
+      color: $color-white;
+      border-color: $color-primary;
+
+      &:hover:not(:disabled) {
+        background-color: $color-primary-light;
+        border-color: $color-primary-light;
+      }
+    }
+
+    &--outline {
+      background-color: transparent;
+      color: $color-primary;
+      border-color: $color-primary;
+
+      &:hover:not(:disabled) {
+        background-color: $color-primary;
+        color: $color-white;
+      }
+    }
+
+    &--ghost {
+      background-color: transparent;
+      color: $color-primary;
+      border-color: transparent;
+
+      &:hover:not(:disabled) {
+        background-color: $color-off-white;
+      }
+    }
+
+    &--full {
+      width: 100%;
+    }
+  }
+</style>

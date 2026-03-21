@@ -1,0 +1,108 @@
+---
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FAQItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {items.map((item, index) => (
+    <details class="faq__item" name="faq">
+      <summary class="faq__question">
+        <span class="faq__question-text">{item.question}</span>
+        <span class="faq__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </span>
+      </summary>
+      <div class="faq__answer">
+        <p>{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    max-width: 800px;
+    margin: 0 auto;
+
+    &__item {
+      background-color: $color-white;
+      border: 1px solid $color-gray-200;
+      border-radius: $radius-lg;
+      overflow: hidden;
+      transition: all $transition-normal;
+
+      &:hover {
+        border-color: $color-gray-300;
+      }
+
+      &[open] {
+        border-color: $color-primary;
+        box-shadow: $shadow-md;
+
+        .faq__icon svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+
+    &__question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: $spacing-4;
+      padding: $spacing-5 $spacing-6;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+        outline-offset: -2px;
+      }
+    }
+
+    &__question-text {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+      line-height: $line-height-normal;
+    }
+
+    &__icon {
+      flex-shrink: 0;
+      color: $color-primary;
+
+      svg {
+        transition: transform $transition-normal;
+      }
+    }
+
+    &__answer {
+      padding: 0 $spacing-6 $spacing-6;
+
+      p {
+        color: $color-gray-600;
+        line-height: $line-height-relaxed;
+      }
+    }
+  }
+</style>

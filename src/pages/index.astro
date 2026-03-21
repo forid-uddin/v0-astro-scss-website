@@ -1,0 +1,453 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import StatCard from '../components/StatCard.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+
+const services = [
+  {
+    title: 'Property Tax Strategy & Appeals',
+    description: 'Relentless, aggressive valuation analysis that supports appeals to challenge every overassessment.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 10h18M3 7l9-4 9 4M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>`,
+  },
+  {
+    title: 'Valuation & Compliance',
+    description: 'Precision filings that minimize risk, maximize defensibility, and set the stage for future savings.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>`,
+  },
+  {
+    title: 'Site Selection & Incentive Negotiation',
+    description: 'Identify and secure local, state, and federal incentives before you build — not after.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  },
+  {
+    title: 'Sales & Use Tax Review',
+    description: 'In-depth reviews to recover overpayments, resolve rate and application errors, and protect your bottom line.',
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+  },
+];
+
+const stats = [
+  { value: '43%', label: 'Average First-Year Reduction', description: 'Across complex, multi-state portfolios.' },
+  { value: '50', label: 'All States Covered', description: 'Nationwide capability with seasoned experts.' },
+  { value: '$B+', label: 'Savings Delivered', description: 'To manufacturing, energy, technology sectors.' },
+];
+
+const industries = [
+  'Energy & Midstream',
+  'Data Centers',
+  'Manufacturing',
+  'Commercial Real Estate',
+  'Cement & Aggregates',
+  'Steel & Pipe',
+  'Food & Beverage',
+  'Chemicals & Refining',
+];
+---
+
+<BaseLayout 
+  title="Home" 
+  description="ITC Tax gives capital intensive companies a competitive edge by challenging inflated valuations, navigating complex jurisdictions, and converting tax spend into capital for growth."
+  currentPath="/"
+>
+  <!-- Hero Section -->
+  <Hero 
+    eyebrow="43% average first-year reduction"
+    title="Your Property Tax Bill Is Negotiable. So Negotiate Like It."
+    subtitle="ITC Tax gives capital intensive companies a competitive edge by challenging inflated valuations, navigating complex jurisdictions, and converting tax spend into capital for growth."
+    primaryCta={{ text: 'Request Your Property Tax Optimization', href: '/contact' }}
+    secondaryCta={{ text: 'Learn More', href: '/about' }}
+    variant="home"
+  />
+
+  <!-- Overview Section -->
+  <Section id="overview" padding="lg">
+    <SectionHeader 
+      eyebrow="Overview"
+      title="End-to-End Property Tax Strategy for High-Stakes Portfolios"
+      description="ITC is a trusted, full-service property tax consulting partner for companies with meaningful property exposure, delivering expertise that drives measurable results."
+    />
+    
+    <div class="overview-grid">
+      <Card variant="elevated" class="overview-card">
+        <h3 class="overview-card__title">Complete Management</h3>
+        <p class="overview-card__text">
+          We manage everything — valuations, appeals, compliance, incentives, exemptions, and litigation support — with a team of former county appraisers, CMIs, and Big 4 talent.
+        </p>
+      </Card>
+      
+      <Card variant="elevated" class="overview-card">
+        <h3 class="overview-card__title">Our Mission</h3>
+        <p class="overview-card__text">
+          Make sure no savings opportunity goes undiscovered — and no risk goes unmanaged.
+        </p>
+      </Card>
+    </div>
+    
+    <div class="overview-cta">
+      <Button href="/contact" variant="primary" size="lg">
+        See Your Tax Gaps – Schedule Now
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Experience Section -->
+  <Section variant="light" padding="lg">
+    <div class="experience-grid">
+      <div class="experience-content">
+        <span class="experience-eyebrow">Experience You Need. Perspective You Can Trust.</span>
+        <h2 class="experience-title">We Understand the System — Because We've Worked on Both Sides of It</h2>
+        <p class="experience-text">
+          Former County Appraisers, CPAs, CMIs, and Big 4 experts applying insider knowledge to deliver measurable savings.
+        </p>
+        <Button href="/about" variant="secondary">Learn More</Button>
+      </div>
+      
+      <div class="experience-features">
+        <div class="experience-feature">
+          <div class="experience-feature__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="experience-feature__title">43% Average First-Year Reduction</h3>
+            <p class="experience-feature__text">No matter the value, no matter the jurisdiction.</p>
+          </div>
+        </div>
+        
+        <div class="experience-feature">
+          <div class="experience-feature__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="experience-feature__title">Nationwide Reach, Industry Precision</h3>
+            <p class="experience-feature__text">We operate in all states with targeted strategies for your industry.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Services Section -->
+  <Section id="services" padding="lg">
+    <SectionHeader 
+      eyebrow="Our Services"
+      title="Full-Spectrum Services. Zero Gaps."
+    />
+    
+    <div class="services-grid">
+      {services.map((service) => (
+        <ServiceCard 
+          title={service.title}
+          description={service.description}
+          icon={service.icon}
+          href="/services"
+        />
+      ))}
+    </div>
+  </Section>
+
+  <!-- Stats Section -->
+  <Section variant="dark" padding="lg">
+    <SectionHeader 
+      title="Trusted by Industry Leaders. Proven Where It Matters."
+    />
+    
+    <div class="stats-grid">
+      {stats.map((stat) => (
+        <StatCard 
+          value={stat.value}
+          label={stat.label}
+          description={stat.description}
+        />
+      ))}
+    </div>
+    
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <span class="trust-badge__label">Trusted Partner</span>
+        <span class="trust-badge__text">Industry leaders in energy, cement & aggregates, steel & pipe, technology, data centers, commercial real estate, and more.</span>
+      </div>
+      <div class="trust-badge">
+        <span class="trust-badge__label">Expert Team</span>
+        <span class="trust-badge__text">Staffed by former county appraisers, Big 4 tax professionals, CMIs, and licensed appraisers.</span>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Industries Section -->
+  <Section variant="light" padding="md">
+    <SectionHeader 
+      eyebrow="Industries We Serve"
+      title="Nationwide Reach, Industry Precision"
+    />
+    
+    <div class="industries-grid">
+      {industries.map((industry) => (
+        <div class="industry-tag">{industry}</div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CTA Section -->
+  <Section variant="primary" padding="lg">
+    <div class="cta-content">
+      <h2 class="cta-title">Every Missed Opportunity is Money You Don't Get Back</h2>
+      <p class="cta-text">
+        The Property Tax Optimization is a fast and confidential review of your data. We determine what your liability, filings, and opportunities should be — to ensure you are not leaving money on the table.
+      </p>
+      <div class="cta-actions">
+        <Button href="/contact" variant="primary" size="lg">
+          Request Your Property Tax Optimization
+        </Button>
+      </div>
+      <p class="cta-note">No pitch. No commitment. Just clarity.</p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  // Overview Section
+  .overview-grid {
+    display: grid;
+    gap: $spacing-6;
+    margin-bottom: $spacing-10;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .overview-card {
+    &__title {
+      font-family: $font-family-primary;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-3;
+    }
+
+    &__text {
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  .overview-cta {
+    text-align: center;
+  }
+
+  // Experience Section
+  .experience-grid {
+    display: grid;
+    gap: $spacing-10;
+    align-items: center;
+
+    @include respond-to('lg') {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-16;
+    }
+  }
+
+  .experience-eyebrow {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-accent;
+    margin-bottom: $spacing-4;
+  }
+
+  .experience-title {
+    font-size: $font-size-3xl;
+    margin-bottom: $spacing-4;
+
+    @include respond-to('md') {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  .experience-text {
+    font-size: $font-size-lg;
+    color: $color-gray-600;
+    margin-bottom: $spacing-6;
+    line-height: $line-height-relaxed;
+  }
+
+  .experience-features {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-6;
+  }
+
+  .experience-feature {
+    display: flex;
+    gap: $spacing-4;
+    padding: $spacing-6;
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+
+    &__icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-md;
+      background-color: $color-primary;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    &__title {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-1;
+    }
+
+    &__text {
+      font-size: $font-size-base;
+      color: $color-gray-600;
+      margin: 0;
+    }
+  }
+
+  // Services Grid
+  .services-grid {
+    display: grid;
+    gap: $spacing-6;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('xl') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  // Stats Grid
+  .stats-grid {
+    display: grid;
+    gap: $spacing-6;
+    margin-bottom: $spacing-12;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .trust-badges {
+    display: grid;
+    gap: $spacing-6;
+    max-width: 900px;
+    margin: 0 auto;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .trust-badge {
+    text-align: center;
+    padding: $spacing-6;
+    border: 1px solid rgba($color-white, 0.1);
+    border-radius: $radius-lg;
+
+    &__label {
+      display: block;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-accent;
+      margin-bottom: $spacing-2;
+    }
+
+    &__text {
+      font-size: $font-size-base;
+      color: $color-gray-300;
+      line-height: $line-height-relaxed;
+    }
+  }
+
+  // Industries Grid
+  .industries-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-3;
+  }
+
+  .industry-tag {
+    padding: $spacing-3 $spacing-5;
+    background-color: $color-white;
+    border: 1px solid $color-gray-200;
+    border-radius: $radius-full;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    color: $color-primary-dark;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $color-primary;
+      border-color: $color-primary;
+      color: $color-white;
+    }
+  }
+
+  // CTA Section
+  .cta-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-size: $font-size-3xl;
+    color: $color-white;
+    margin-bottom: $spacing-6;
+
+    @include respond-to('md') {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  .cta-text {
+    font-size: $font-size-lg;
+    color: rgba($color-white, 0.9);
+    margin-bottom: $spacing-8;
+    line-height: $line-height-relaxed;
+  }
+
+  .cta-actions {
+    margin-bottom: $spacing-4;
+  }
+
+  .cta-note {
+    font-size: $font-size-sm;
+    color: rgba($color-white, 0.7);
+    font-style: italic;
+    margin: 0;
+  }
+</style>

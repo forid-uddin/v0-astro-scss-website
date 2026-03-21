@@ -1,0 +1,553 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+
+const industries = [
+  'Energy & Midstream',
+  'Power Generation & Renewables',
+  'Data Centers & Semiconductors',
+  'Chemicals & Refining',
+  'Cement & Aggregates',
+  'Steel & Pipe',
+  'Food & Beverage',
+  'Automotive Industry',
+  'Multi-Family & Retail',
+];
+
+const values = [
+  {
+    title: 'Integrity',
+    description: 'Evidence first. Independence preserved.',
+  },
+  {
+    title: 'Tenacity',
+    description: 'We escalate when needed and stay in the fight until the record is right.',
+  },
+  {
+    title: 'Clarity',
+    description: 'Executive-ready memos, clean models, transparent assumptions.',
+  },
+];
+
+const differentiators = [
+  {
+    title: 'Industry Specialization Where It Matters',
+    description: 'PUE/MEP & refresh cadence for data centers/fabs; capacity factor & outages for generation; throughput & tariffs for midstream; quarry life & kiln efficiency for cement, and more.',
+  },
+  {
+    title: 'Ex-Appraiser Advantage',
+    description: 'We know how files are built and what holds at boards—or under judicial review.',
+  },
+  {
+    title: 'Disciplined Collaboration',
+    description: 'We co-assemble the right bench (internal experts + trusted partners) to fit the asset mix and jurisdiction.',
+  },
+  {
+    title: 'Full-Stack Delivery',
+    description: 'Property Tax (compliance, assessment defense & appeals), PTO, Sales & Use Tax, Site Location & Incentives, and Strategic Partnering for CPA firms.',
+  },
+  {
+    title: 'Aligned Fees',
+    description: 'Contingency, fixed, or hybrid. Clear scope. No hidden add-ons.',
+  },
+  {
+    title: 'Governance & Independence',
+    description: 'Conflict-checked engagements, documented assumptions, and audit-ready workpapers.',
+  },
+];
+
+const internationalFeatures = [
+  {
+    title: 'Domestic Partner of Record',
+    description: 'We coordinate with HQ tax/finance and local advisors to localize U.S. requirements.',
+  },
+  {
+    title: 'Jurisdiction Specifics, Simplified',
+    description: 'Deadlines, filings, and appeal rights translated into executive-ready timelines.',
+  },
+  {
+    title: 'Transaction-Ready',
+    description: 'M&A and site ramp guidance that aligns valuation assumptions with U.S. practice.',
+  },
+  {
+    title: 'Data Security',
+    description: 'Least-privilege access, secure upload/email, and audit-ready workpapers.',
+  },
+];
+---
+
+<BaseLayout 
+  title="About Us" 
+  description="ITC Tax - Texas-built and nationally proven property tax advisors trusted by capital-intensive companies for complex portfolios and heavy industry operations."
+  currentPath="/about"
+>
+  <Hero 
+    eyebrow="When there's Clarity, there's Confidence"
+    title="About ITC — Industrial & Commercial Property Tax Advisors"
+    subtitle="Texas-built and nationally proven—trusted in the U.S. and internationally as the property tax partner for complex, capital-intensive portfolios and heavy industry operators."
+    primaryCta={{ text: 'Property Tax Optimization', href: '/contact' }}
+    variant="page"
+  />
+
+  <!-- Who We Serve -->
+  <Section padding="lg">
+    <SectionHeader 
+      eyebrow="Who We Serve"
+      title="Owners with Complex, Capital-Intensive Portfolios"
+    />
+
+    <div class="industries-grid">
+      {industries.map((industry) => (
+        <div class="industry-card">
+          <span class="industry-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </span>
+          <span class="industry-card__text">{industry}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="industries-note">
+      International and Domestic companies alike rely on ITC — for its National expertise in providing proactive tax solutions.
+    </p>
+  </Section>
+
+  <!-- Our Story -->
+  <Section variant="light" padding="lg">
+    <div class="story">
+      <div class="story__header">
+        <span class="story__eyebrow">Our Story</span>
+        <h2 class="story__title">Founded in Texas in 2003</h2>
+        <p class="story__lead">
+          Built on a simple principle: no one should pay more than their fair share of tax.
+        </p>
+      </div>
+
+      <div class="story__content">
+        <p>
+          We started in Dallas in 2003 with a simple conviction: cost is not value. Mass appraisal treats assets like averages. Your facilities aren't. From day one, we set out to prove—fact by fact—what a property is actually worth: what exists on the lien date, how it's used, and the physical, functional, and economic obsolescence the averages miss.
+        </p>
+        <p>
+          We built the firm with an owner's mindset. We chased every overassessment—not just the elephants. Idle equipment. Misclassified CIP. Intangibles that snuck into the base. We showed our math, cleaned up schedules, and refused shortcuts. That posture turned first wins into a way of working.
+        </p>
+        <p>
+          As clients grew, so did we—boutique to national—but the engine stayed the same: jurisdiction-specific expertise and Texas-built discipline. Today we represent multinational operators with U.S. assets and U.S. companies expanding coast-to-coast. Different counties, different rules; our files reflect both.
+        </p>
+        <p>
+          Our work is built to hold when it counts—in hearings, audits, and judicial review. We assemble evidence-first workpapers leadership can stand behind in the boardroom and, when needed, in court. No puffery. No black boxes. Just clear models and defensible positions.
+        </p>
+        <p>
+          Speed matters, precision decides. We use established remote negotiation channels with appraisal districts to keep timelines tight, and we show up for hearings, site meetings, and inspections when it moves the number.
+        </p>
+        <p class="story__tagline">
+          Call it Texas grit, one-riot-one-ranger rigor: single-point accountability, no excuses, every engagement, every jurisdiction. That's our story—and the standard we bring to yours.
+        </p>
+      </div>
+
+      <div class="story__founder">
+        <div class="founder-card">
+          <div class="founder-card__avatar">
+            <span>MD</span>
+          </div>
+          <div class="founder-card__info">
+            <h3 class="founder-card__name">Mark S. Dzeda, CPA, CMI</h3>
+            <p class="founder-card__role">Founder & CEO</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- International Trust -->
+  <Section padding="lg">
+    <SectionHeader 
+      eyebrow="Global Capabilities"
+      title="Domestic & International Trust"
+    />
+
+    <div class="international-grid">
+      {internationalFeatures.map((feature) => (
+        <Card variant="bordered" padding="lg">
+          <h3 class="feature-title">{feature.title}</h3>
+          <p class="feature-text">{feature.description}</p>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  <!-- What We Believe -->
+  <Section variant="dark" padding="lg">
+    <SectionHeader 
+      eyebrow="Integrity. Tenacity. Clarity."
+      title="What We Believe"
+    />
+
+    <div class="values-grid">
+      {values.map((value) => (
+        <div class="value-card">
+          <h3 class="value-card__title">{value.title}</h3>
+          <p class="value-card__text">{value.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="values-note">
+      We assemble the right team for the matter—specialists, outside counsel, and third-party appraisers—aligned to your objectives.
+    </p>
+  </Section>
+
+  <!-- What Sets Us Apart -->
+  <Section padding="lg">
+    <SectionHeader 
+      title="What Sets Us Apart"
+    />
+
+    <div class="differentiators-grid">
+      {differentiators.map((item) => (
+        <div class="differentiator">
+          <h3 class="differentiator__title">{item.title}</h3>
+          <p class="differentiator__text">{item.description}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CPA Partnership CTA -->
+  <Section variant="light" padding="lg">
+    <div class="partnership-cta">
+      <h2 class="partnership-cta__title">Strategic Partnering for CPA & Accounting Firms</h2>
+      <p class="partnership-cta__text">
+        Extend your SALT offering without adding headcount. White-label or co-brand; NDAs and conflicts handled; clean workpapers and hearing-ready files. Quiet collaboration that strengthens your advisory practice.
+      </p>
+      <Button href="/contact" variant="secondary" size="lg">
+        Contact Us to Get Started
+      </Button>
+    </div>
+  </Section>
+
+  <!-- Final CTA -->
+  <Section variant="primary" padding="lg">
+    <div class="final-cta">
+      <h2 class="final-cta__title">Ready to See What You Should Really Be Paying?</h2>
+      <p class="final-cta__text">
+        Get a discreet, audit-style review of your property tax strategy. Our experts identify overlooked savings and areas for improvement — all without disrupting your current provider.
+      </p>
+      <Button href="/contact" variant="primary" size="lg">
+        Property Tax Optimization
+      </Button>
+      <p class="final-cta__note">We reply in one day.</p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  // Industries Grid
+  .industries-grid {
+    display: grid;
+    gap: $spacing-4;
+    margin-bottom: $spacing-8;
+
+    @include respond-to('sm') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .industry-card {
+    display: flex;
+    align-items: center;
+    gap: $spacing-3;
+    padding: $spacing-4 $spacing-5;
+    background-color: $color-off-white;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $color-primary;
+
+      .industry-card__icon {
+        color: $color-accent;
+      }
+
+      .industry-card__text {
+        color: $color-white;
+      }
+    }
+
+    &__icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      color: $color-primary;
+      transition: color $transition-fast;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    &__text {
+      font-weight: $font-weight-medium;
+      color: $color-gray-700;
+      transition: color $transition-fast;
+    }
+  }
+
+  .industries-note {
+    text-align: center;
+    font-size: $font-size-lg;
+    color: $color-gray-600;
+    font-style: italic;
+  }
+
+  // Story Section
+  .story {
+    max-width: 800px;
+    margin: 0 auto;
+
+    &__header {
+      text-align: center;
+      margin-bottom: $spacing-10;
+    }
+
+    &__eyebrow {
+      display: block;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: $color-accent;
+      margin-bottom: $spacing-3;
+    }
+
+    &__title {
+      font-size: $font-size-3xl;
+      margin-bottom: $spacing-4;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    &__lead {
+      font-size: $font-size-xl;
+      color: $color-gray-600;
+    }
+
+    &__content {
+      p {
+        font-size: $font-size-lg;
+        line-height: $line-height-relaxed;
+        margin-bottom: $spacing-6;
+      }
+    }
+
+    &__tagline {
+      font-weight: $font-weight-semibold;
+      color: $color-primary-dark;
+      font-style: italic;
+    }
+
+    &__founder {
+      margin-top: $spacing-10;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  .founder-card {
+    display: flex;
+    align-items: center;
+    gap: $spacing-4;
+    padding: $spacing-5 $spacing-8;
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-md;
+
+    &__avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: $radius-full;
+      background-color: $color-primary;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: $font-family-heading;
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+    }
+
+    &__name {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-1;
+    }
+
+    &__role {
+      font-size: $font-size-sm;
+      color: $color-gray-500;
+      margin: 0;
+    }
+  }
+
+  // International Grid
+  .international-grid {
+    display: grid;
+    gap: $spacing-6;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .feature-title {
+    font-family: $font-family-primary;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary-dark;
+    margin-bottom: $spacing-2;
+  }
+
+  .feature-text {
+    font-size: $font-size-base;
+    color: $color-gray-600;
+    margin: 0;
+  }
+
+  // Values Grid
+  .values-grid {
+    display: grid;
+    gap: $spacing-6;
+    margin-bottom: $spacing-10;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .value-card {
+    text-align: center;
+    padding: $spacing-8;
+    border: 1px solid rgba($color-white, 0.1);
+    border-radius: $radius-lg;
+    background-color: rgba($color-white, 0.03);
+
+    &__title {
+      font-family: $font-family-heading;
+      font-size: $font-size-2xl;
+      color: $color-accent;
+      margin-bottom: $spacing-3;
+    }
+
+    &__text {
+      font-size: $font-size-base;
+      color: $color-gray-300;
+      margin: 0;
+    }
+  }
+
+  .values-note {
+    text-align: center;
+    font-size: $font-size-lg;
+    color: $color-gray-300;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  // Differentiators Grid
+  .differentiators-grid {
+    display: grid;
+    gap: $spacing-8;
+
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .differentiator {
+    &__title {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary-dark;
+      margin-bottom: $spacing-3;
+      padding-left: $spacing-4;
+      border-left: 3px solid $color-accent;
+    }
+
+    &__text {
+      font-size: $font-size-base;
+      color: $color-gray-600;
+      line-height: $line-height-relaxed;
+      margin: 0;
+    }
+  }
+
+  // Partnership CTA
+  .partnership-cta {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+
+    &__title {
+      font-size: $font-size-3xl;
+      margin-bottom: $spacing-4;
+    }
+
+    &__text {
+      font-size: $font-size-lg;
+      color: $color-gray-600;
+      margin-bottom: $spacing-8;
+    }
+  }
+
+  // Final CTA
+  .final-cta {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+
+    &__title {
+      font-size: $font-size-3xl;
+      color: $color-white;
+      margin-bottom: $spacing-4;
+
+      @include respond-to('md') {
+        font-size: $font-size-4xl;
+      }
+    }
+
+    &__text {
+      font-size: $font-size-lg;
+      color: rgba($color-white, 0.9);
+      margin-bottom: $spacing-8;
+    }
+
+    &__note {
+      margin-top: $spacing-4;
+      font-size: $font-size-sm;
+      color: rgba($color-white, 0.7);
+      font-style: italic;
+    }
+  }
+</style>

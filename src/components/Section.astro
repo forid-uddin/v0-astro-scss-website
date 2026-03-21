@@ -1,0 +1,111 @@
+---
+interface Props {
+  id?: string;
+  variant?: 'default' | 'light' | 'dark' | 'primary';
+  padding?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { 
+  id,
+  variant = 'default', 
+  padding = 'md',
+  class: className = ''
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'section',
+    `section--${variant}`,
+    `section--padding-${padding}`,
+    className
+  ]}
+>
+  <div class="section__container">
+    <slot />
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .section {
+    &__container {
+      @include container;
+    }
+
+    // Variants
+    &--default {
+      background-color: $color-white;
+    }
+
+    &--light {
+      background-color: $color-off-white;
+    }
+
+    &--dark {
+      background-color: $color-primary-dark;
+      color: $color-white;
+
+      :global(h1),
+      :global(h2),
+      :global(h3),
+      :global(h4),
+      :global(h5),
+      :global(h6) {
+        color: $color-white;
+      }
+
+      :global(p) {
+        color: $color-gray-300;
+      }
+    }
+
+    &--primary {
+      background-color: $color-primary;
+      color: $color-white;
+
+      :global(h1),
+      :global(h2),
+      :global(h3),
+      :global(h4),
+      :global(h5),
+      :global(h6) {
+        color: $color-white;
+      }
+    }
+
+    // Padding sizes
+    &--padding-sm {
+      padding-top: $spacing-10;
+      padding-bottom: $spacing-10;
+
+      @include respond-to('lg') {
+        padding-top: $spacing-12;
+        padding-bottom: $spacing-12;
+      }
+    }
+
+    &--padding-md {
+      padding-top: $spacing-16;
+      padding-bottom: $spacing-16;
+
+      @include respond-to('lg') {
+        padding-top: $spacing-20;
+        padding-bottom: $spacing-20;
+      }
+    }
+
+    &--padding-lg {
+      padding-top: $spacing-20;
+      padding-bottom: $spacing-20;
+
+      @include respond-to('lg') {
+        padding-top: $spacing-24;
+        padding-bottom: $spacing-24;
+      }
+    }
+  }
+</style>

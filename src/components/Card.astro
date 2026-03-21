@@ -1,0 +1,64 @@
+---
+interface Props {
+  variant?: 'default' | 'bordered' | 'elevated';
+  padding?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { 
+  variant = 'default', 
+  padding = 'md',
+  class: className = ''
+} = Astro.props;
+---
+
+<div class:list={['card', `card--${variant}`, `card--padding-${padding}`, className]}>
+  <slot />
+</div>
+
+<style lang="scss">
+  @use '../styles/abstracts' as *;
+
+  .card {
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    transition: all $transition-normal;
+
+    &--default {
+      box-shadow: $shadow-md;
+    }
+
+    &--bordered {
+      border: 1px solid $color-gray-200;
+    }
+
+    &--elevated {
+      box-shadow: $shadow-lg;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: $shadow-xl;
+      }
+    }
+
+    &--padding-sm {
+      padding: $spacing-4;
+    }
+
+    &--padding-md {
+      padding: $spacing-6;
+
+      @include respond-to('md') {
+        padding: $spacing-8;
+      }
+    }
+
+    &--padding-lg {
+      padding: $spacing-8;
+
+      @include respond-to('md') {
+        padding: $spacing-10;
+      }
+    }
+  }
+</style>
