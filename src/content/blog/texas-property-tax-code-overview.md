@@ -1,12 +1,13 @@
 ---
-title: "A Comprehensive Overview of the Texas Property Tax Code"
+title: "Update form CMS A Comprehensive Overview of the Texas Property Tax Code"
 description: "Understanding the Texas Property Tax Code is essential for any commercial or industrial property owner. This guide breaks down the key provisions that affect your tax liability."
 pubDate: 2024-09-05
 author: "ITC Tax"
-category: "Uncategorized"
+category: "Blog"
 tags: ["Texas", "property tax code", "commercial property", "tax law"]
-featured: false
 readingTime: 9
+date: 2026-12-29
+updated: 2026-12-29
 ---
 
 Texas has one of the most complex — and consequential — property tax systems in the United States. With no state income tax, local governments rely heavily on property tax revenue, resulting in some of the highest effective property tax rates in the nation. For commercial and industrial property owners, understanding the Texas Property Tax Code (Title 1, Tax Code) is not optional — it is a strategic necessity.
